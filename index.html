@@ -1,0 +1,1164 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Industrial Simulator</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #101820;
+    color: white;
+    min-height: 100vh;
+}
+
+button, input, select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+}
+
+:root {
+    --gold: #e5ae36;
+    --panel: #1c2a35;
+    --muted: #a9b5bf;
+    --green: #32c982;
+    --red: #ff6262;
+    --blue: #43a9ef;
+}
+
+header {
+    background: #17232d;
+    padding: 18px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #34434e;
+}
+
+.logo {
+    font-size: 20px;
+    font-weight: bold;
+    color: var(--gold);
+    letter-spacing: 1px;
+}
+
+.header-info {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+main {
+    width: 90%;
+    max-width: 1050px;
+    margin: 40px auto;
+}
+
+.screen {
+    display: none;
+}
+
+.screen.active {
+    display: block;
+}
+
+.hero {
+    min-height: 390px;
+    padding: 55px 35px;
+    border-radius: 18px;
+    background:
+    linear-gradient(90deg, rgba(12,23,32,.96), rgba(12,23,32,.65)),
+    url("https://images.unsplash.com/photo-1516937941344-00b4e0337589?auto=format&fit=crop&w=1400&q=85");
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.tag {
+    color: var(--gold);
+    font-weight: bold;
+    letter-spacing: 3px;
+    font-size: 12px;
+    margin-bottom: 15px;
+}
+
+h1 {
+    font-size: clamp(35px, 6vw, 60px);
+    margin-bottom: 15px;
+}
+
+.hero p {
+    max-width: 600px;
+    line-height: 1.7;
+    color: #d0d9df;
+    margin-bottom: 25px;
+}
+
+.gold {
+    color: var(--gold);
+}
+
+.btn {
+    padding: 13px 22px;
+    border-radius: 7px;
+    background: var(--gold);
+    color: #17202a;
+    font-weight: bold;
+    transition: .2s;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.1);
+}
+
+.btn-secondary {
+    background: #344652;
+    color: white;
+}
+
+.btn-outline {
+    background: transparent;
+    color: var(--gold);
+    border: 1px solid var(--gold);
+}
+
+.actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.section-title {
+    margin: 35px 0 18px;
+    font-size: 23px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+}
+
+.card {
+    background: var(--panel);
+    border: 1px solid #34434e;
+    padding: 22px;
+    border-radius: 12px;
+}
+
+.card h3 {
+    margin-bottom: 10px;
+    color: var(--gold);
+}
+
+.card p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.instructions {
+    margin-top: 22px;
+    line-height: 1.9;
+    color: #d0d9df;
+}
+
+.progress-container {
+    background: #283944;
+    height: 8px;
+    border-radius: 10px;
+    margin: 18px 0;
+    overflow: hidden;
+}
+
+.progress-bar {
+    height: 100%;
+    width: 0%;
+    background: var(--gold);
+    transition: .4s;
+}
+
+.chapter-list {
+    display: grid;
+    gap: 12px;
+}
+
+.chapter {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background: var(--panel);
+    border: 1px solid #34434e;
+    border-radius: 10px;
+    padding: 17px;
+}
+
+.chapter small {
+    color: var(--muted);
+}
+
+.chapter.locked {
+    opacity: .45;
+}
+
+.chapter button {
+    min-width: 100px;
+}
+
+.panel {
+    background: var(--panel);
+    border: 1px solid #34434e;
+    padding: 25px;
+    border-radius: 13px;
+    margin-top: 18px;
+}
+
+.chapter-heading {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.chapter-heading h2 {
+    margin-bottom: 10px;
+}
+
+.chapter-description {
+    color: var(--muted);
+    line-height: 1.7;
+    margin: 15px 0;
+}
+
+.field {
+    margin: 23px 0;
+}
+
+.field-top {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.field label {
+    font-weight: bold;
+}
+
+.field output {
+    color: var(--gold);
+    font-weight: bold;
+}
+
+input[type="range"] {
+    width: 100%;
+    accent-color: var(--gold);
+}
+
+.field small {
+    display: block;
+    color: var(--muted);
+    margin-top: 8px;
+    line-height: 1.5;
+}
+
+select {
+    background: #101d27;
+    color: white;
+    border: 1px solid #526471;
+    padding: 12px;
+    border-radius: 6px;
+    width: 100%;
+    margin-top: 10px;
+}
+
+.alert {
+    padding: 15px;
+    border-radius: 8px;
+    margin: 17px 0;
+    line-height: 1.6;
+    display: none;
+}
+
+.alert.success {
+    display: block;
+    background: #123b2d;
+    border: 1px solid var(--green);
+}
+
+.alert.warning {
+    display: block;
+    background: #45351b;
+    border: 1px solid var(--gold);
+}
+
+.alert.error {
+    display: block;
+    background: #451f25;
+    border: 1px solid var(--red);
+}
+
+.modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.8);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 10;
+}
+
+.modal.show {
+    display: flex;
+}
+
+.modal-content {
+    background: #1c2a35;
+    border: 1px solid #526471;
+    padding: 28px;
+    border-radius: 13px;
+    width: 100%;
+    max-width: 650px;
+    max-height: 85vh;
+    overflow-y: auto;
+    line-height: 1.8;
+}
+
+.modal-content h2 {
+    color: var(--gold);
+    margin-bottom: 15px;
+}
+
+.modal-content p {
+    color: #d0d9df;
+    margin: 12px 0;
+}
+
+.modal-content ul {
+    padding-left: 22px;
+    color: #d0d9df;
+}
+
+.theory-box {
+    background: #101d27;
+    padding: 15px;
+    border-radius: 8px;
+    margin: 15px 0;
+}
+
+.trophy {
+    font-size: 100px;
+    text-align: center;
+    margin: 20px;
+}
+
+.report-line {
+    border-bottom: 1px solid #34434e;
+    padding: 12px 0;
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+footer {
+    text-align: center;
+    padding: 30px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+@media(max-width:600px) {
+    header {
+        padding: 15px 5%;
+    }
+
+    main {
+        width: 94%;
+        margin: 22px auto;
+    }
+
+    .hero {
+        padding: 35px 22px;
+    }
+
+    .panel {
+        padding: 18px;
+    }
+
+    .chapter {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">INDUSTRIAL SIMULATOR</div>
+    <div class="header-info">ACADEMY | INGENIERÍA QUÍMICA</div>
+</header>
+
+<main>
+
+<!-- INICIO -->
+
+<section id="home" class="screen active">
+
+    <div class="hero">
+        <div class="tag">SIMULACIÓN INDUSTRIAL</div>
+
+        <h1>EL DESAFÍO<br><span class="gold">DEL ORO</span></h1>
+
+        <p>
+            Una mina cerró sus puertas después de una serie de
+            fallos en el diseño de sus procesos. Ahora tienes una
+            misión: reconstruir el proyecto y demostrar que puedes
+            tomar decisiones de ingeniería responsables.
+        </p>
+
+        <div class="actions">
+            <button class="btn" onclick="startGame()">INICIAR SIMULACIÓN</button>
+            <button class="btn btn-secondary" onclick="openModal('story')">CONOCER LA HISTORIA</button>
+            <button class="btn btn-outline" onclick="openModal('instructions')">INSTRUCCIONES</button>
+        </div>
+    </div>
+
+    <h2 class="section-title">Tu misión</h2>
+
+    <div class="cards">
+        <div class="card">
+            <h3>01. Analizar</h3>
+            <p>Estudia las características del material y las condiciones iniciales.</p>
+        </div>
+
+        <div class="card">
+            <h3>02. Diseñar</h3>
+            <p>Selecciona diferentes alternativas y configura los indicadores del proceso.</p>
+        </div>
+
+        <div class="card">
+            <h3>03. Evaluar</h3>
+            <p>Recibe alertas, interpreta resultados y mejora tus decisiones.</p>
+        </div>
+    </div>
+
+    <div class="panel instructions">
+        <h3 class="gold">¿En qué consiste?</h3>
+        La extracción de oro es un proceso industrial que comprende
+        diferentes operaciones para separar y recuperar el material
+        de interés. En este simulador estudiarás una representación
+        académica simplificada de sus etapas.
+        Cada capítulo tendrá objetivos y condiciones diferentes.
+    </div>
+</section>
+
+
+<!-- CAPITULOS -->
+
+<section id="chapters" class="screen">
+
+    <div class="tag">CENTRO DE OPERACIONES</div>
+    <h1>Tu progreso</h1>
+    <p style="color:var(--muted)">Completa las cinco etapas para obtener tu reconocimiento.</p>
+
+    <div class="progress-container">
+        <div class="progress-bar" id="progress"></div>
+    </div>
+
+    <p id="progressText">0 de 5 capítulos completados</p>
+
+    <h2 class="section-title">Capítulos disponibles</h2>
+
+    <div class="chapter-list" id="chapterList"></div>
+
+    <div class="actions" style="margin-top:25px">
+        <button class="btn btn-secondary" onclick="showScreen('home')">Volver al inicio</button>
+        <button class="btn btn-outline" onclick="openModal('theory')">Centro de conocimientos</button>
+    </div>
+</section>
+
+
+<!-- SIMULACION -->
+
+<section id="simulation" class="screen">
+
+    <div class="chapter-heading">
+        <div>
+            <div class="tag" id="chapterNumber"></div>
+            <h2 id="chapterTitle"></h2>
+        </div>
+        <button class="btn btn-outline" onclick="openModal('theory')">Consultar teoría</button>
+    </div>
+
+    <div class="chapter-description" id="chapterDescription"></div>
+
+    <div class="panel">
+        <h3 class="gold">Configuración de parámetros</h3>
+        <p style="color:var(--muted);margin-top:8px">
+            Ajusta los indicadores didácticos según los objetivos
+            y condiciones del capítulo.
+        </p>
+
+        <div id="fields"></div>
+
+        <div id="alertBox" class="alert"></div>
+
+        <div class="actions">
+            <button class="btn" onclick="evaluateChapter()">EVALUAR DISEÑO</button>
+            <button class="btn btn-secondary" onclick="resetChapter()">REINICIAR</button>
+        </div>
+    </div>
+
+    <div class="actions" style="margin-top:20px">
+        <button class="btn btn-secondary" onclick="showScreen('chapters')">Volver a capítulos</button>
+        <button class="btn" id="nextButton" style="display:none" onclick="completeChapter()">CONTINUAR</button>
+    </div>
+
+</section>
+
+
+<!-- FINAL -->
+
+<section id="final" class="screen">
+
+    <div class="tag">MISIÓN COMPLETADA</div>
+
+    <div class="panel" style="text-align:center;padding:35px">
+
+        <div class="trophy">🏆</div>
+
+        <h1 class="gold">¡LO LOGRASTE!</h1>
+
+        <h2>Ingeniero de procesos</h2>
+
+        <p style="color:var(--muted);margin:15px 0">
+            Has completado todas las etapas de la simulación.
+            Tus decisiones han sido registradas.
+        </p>
+
+        <div class="cards" style="margin:30px 0;text-align:left">
+            <div class="card">
+                <h3 id="finalScore">100%</h3>
+                <p>Desempeño académico</p>
+            </div>
+            <div class="card">
+                <h3>5 / 5</h3>
+                <p>Etapas completadas</p>
+            </div>
+        </div>
+
+        <button class="btn" onclick="downloadReport()">DESCARGAR INFORME FINAL</button>
+        <button class="btn btn-secondary" onclick="showScreen('home')">VOLVER AL INICIO</button>
+
+    </div>
+</section>
+
+</main>
+
+<footer>
+    INDUSTRIAL SIMULATOR © 2026 | Proyecto educativo de Ingeniería Química
+</footer>
+
+
+<!-- MODALES -->
+
+<div class="modal" id="story">
+    <div class="modal-content">
+        <h2>La historia de la mina</h2>
+
+        <p>
+            Hace muchos años, una antigua instalación minera
+            tuvo que detener sus operaciones después de que una
+            evaluación descubriera graves deficiencias en el diseño
+            y control de sus procesos.
+        </p>
+
+        <p>
+            Entre los trabajadores se recordaba especialmente a
+            Don Ernesto, un ingeniero que había dedicado gran parte
+            de su vida a aquella mina. Su historia quedó como
+            recordatorio de la importancia de diseñar procesos
+            responsables y seguros.
+        </p>
+
+        <p>
+            Hoy, una nueva compañía quiere recuperar las instalaciones.
+            Tú has sido seleccionado para dirigir el proyecto.
+        </p>
+
+        <p class="gold">
+            ¿Serás capaz de completar el desafío?
+        </p>
+
+        <button class="btn" onclick="closeModals()">Cerrar</button>
+    </div>
+</div>
+
+
+<div class="modal" id="instructions">
+    <div class="modal-content">
+        <h2>Instrucciones de uso</h2>
+
+        <ul>
+            <li>Presiona iniciar simulación.</li>
+            <li>Completa los capítulos en orden.</li>
+            <li>Lee el objetivo de cada etapa.</li>
+            <li>Configura los indicadores utilizando los controles.</li>
+            <li>Presiona evaluar diseño para conocer los resultados.</li>
+            <li>Si hay errores indispensables, tendrás que corregirlos.</li>
+            <li>Si el diseño cumple los criterios, podrás continuar.</li>
+            <li>Consulta el centro de conocimientos cuando necesites ayuda.</li>
+            <li>Al finalizar podrás descargar tu informe.</li>
+        </ul>
+
+        <div class="theory-box">
+            <strong class="gold">Importante:</strong>
+            No existe una sola combinación correcta.
+            Puedes utilizar distintas alternativas siempre que
+            cumplas los criterios académicos de cada etapa.
+        </div>
+
+        <button class="btn" onclick="closeModals()">Entendido</button>
+    </div>
+</div>
+
+
+<div class="modal" id="theory">
+    <div class="modal-content">
+        <h2>Centro de conocimientos</h2>
+
+        <h3 class="gold">Conceptos fundamentales</h3>
+
+        <p><strong>Caracterización:</strong> estudio de las propiedades
+        y características del material que será procesado.</p>
+
+        <p><strong>Preparación:</strong> conjunto de operaciones
+        destinadas a acondicionar el material para las etapas posteriores.</p>
+
+        <p><strong>Separación:</strong> operación mediante la cual
+        se busca diferenciar los componentes de una mezcla.</p>
+
+        <p><strong>Recuperación:</strong> evaluación de la cantidad
+        del material de interés que se logra recuperar.</p>
+
+        <p><strong>Gestión de residuos:</strong> planificación del
+        tratamiento, control y seguimiento de los materiales descartados.</p>
+
+        <p><strong>Eficiencia:</strong> relación entre los resultados
+        obtenidos y los recursos utilizados.</p>
+
+        <h3 class="gold" style="margin-top:20px">Sobre el simulador</h3>
+
+        <p>
+            Los valores utilizados son índices académicos ficticios
+            de 0 a 100. No representan temperaturas, concentraciones,
+            caudales ni condiciones operativas reales.
+        </p>
+
+        <p>
+            Los criterios de evaluación son simplificaciones
+            pedagógicas y no sustituyen un diseño de ingeniería real.
+        </p>
+
+        <button class="btn" onclick="closeModals()">Cerrar biblioteca</button>
+    </div>
+</div>
+
+
+<script>
+
+// DATOS DE LOS CAPITULOS
+
+const chapters = [
+
+{
+title: "Caracterización del mineral",
+description: "La compañía ha recibido una muestra del material de la mina. Antes de diseñar cualquier operación necesitas evaluar la calidad de la información disponible y su representatividad.",
+objective: "Obtener una caracterización suficientemente confiable.",
+theory: "La caracterización permite conocer las propiedades del material y reducir la incertidumbre antes de seleccionar las operaciones posteriores.",
+fields: [
+{ id:"representacion", name:"Representatividad de la muestra", min:60, tip:"Evalúa qué tan bien representa la muestra al material estudiado." },
+{ id:"analisis", name:"Calidad de la información analítica", min:65, tip:"Evalúa la confiabilidad de los datos disponibles." },
+{ id:"variabilidad", name:"Control de variabilidad", min:50, tip:"Representa la capacidad de identificar diferencias entre muestras." }
+]
+},
+
+{
+title: "Preparación del material",
+description: "Ya conoces las características generales del material. Ahora debes seleccionar un esquema de preparación que facilite las operaciones posteriores sin descuidar el uso de recursos.",
+objective: "Conseguir una preparación adecuada y un control responsable.",
+theory: "La preparación acondiciona el material para facilitar su tratamiento posterior. Su diseño considera características del material, eficiencia y controles ambientales.",
+fields: [
+{ id:"acondicionamiento", name:"Calidad del acondicionamiento", min:60, tip:"Representa el grado de adecuación del material para la siguiente etapa." },
+{ id:"eficiencia", name:"Eficiencia de recursos", min:50, tip:"Evalúa el aprovechamiento de los recursos del proceso." },
+{ id:"ambiental", name:"Control ambiental", min:65, tip:"Representa la calidad de las medidas de control ambiental." }
+]
+},
+
+{
+title: "Selección de separación",
+description: "La mina necesita seleccionar una estrategia conceptual de separación. Existen diferentes alternativas y cada una presenta ventajas y limitaciones.",
+objective: "Elegir una estrategia coherente con las características del material.",
+theory: "La separación busca diferenciar los componentes de una mezcla mediante propiedades físicas o químicas. La selección depende de la composición y las características del material.",
+fields: [
+{ id:"selectividad", name:"Selectividad del proceso", min:60, tip:"Representa la capacidad conceptual de distinguir el material de interés." },
+{ id:"perdidas", name:"Control de pérdidas", min:55, tip:"Evalúa la atención prestada a las pérdidas del material de interés." },
+{ id:"compatibilidad", name:"Compatibilidad con el material", min:60, tip:"Representa la correspondencia entre la estrategia y el material." }
+],
+choice: {
+id:"estrategia",
+name:"Estrategia conceptual",
+options:[
+"Separación física",
+"Separación por propiedades diferenciales",
+"Esquema combinado"
+]
+}
+},
+
+{
+title: "Recuperación del material",
+description: "El material ha pasado por la etapa de separación. Ahora debes evaluar cómo se controla la recuperación y cómo se verifica el desempeño del sistema.",
+objective: "Diseñar un esquema de evaluación de recuperación confiable.",
+theory: "La recuperación expresa qué proporción del material de interés se obtiene respecto a la cantidad inicialmente disponible. Su evaluación necesita datos confiables y un balance de materiales.",
+fields: [
+{ id:"recuperacion", name:"Desempeño de recuperación", min:55, tip:"Representa el resultado conceptual del sistema de recuperación." },
+{ id:"control", name:"Control del proceso", min:60, tip:"Evalúa el seguimiento de las variables del sistema." },
+{ id:"residuos", name:"Gestión de residuos", min:70, tip:"Evalúa la planificación responsable de los residuos." }
+]
+},
+
+{
+title: "Evaluación integral",
+description: "Has llegado a la última etapa. La compañía necesita conocer si el diseño completo es coherente, sostenible y cuenta con controles adecuados.",
+objective: "Demostrar que el proyecto cumple los criterios integrales.",
+theory: "La evaluación integral considera eficiencia, seguridad, impacto ambiental, calidad de los datos y viabilidad del diseño.",
+fields: [
+{ id:"seguridad", name:"Planificación de seguridad", min:75, tip:"Evalúa la calidad de la planificación preventiva." },
+{ id:"sostenibilidad", name:"Desempeño ambiental", min:65, tip:"Representa la atención a los impactos ambientales." },
+{ id:"documentacion", name:"Documentación y trazabilidad", min:70, tip:"Evalúa la capacidad de registrar y revisar las decisiones." },
+{ id:"integracion", name:"Coherencia del diseño", min:60, tip:"Representa la integración de las etapas anteriores." }
+]
+}
+
+];
+
+
+// ESTADO DEL JUEGO
+
+let currentChapter = 0;
+let completed = [];
+let results = [];
+let lastEvaluation = false;
+let values = {};
+
+function showScreen(id) {
+    document.querySelectorAll(".screen").forEach(s => {
+        s.classList.remove("active");
+    });
+
+    document.getElementById(id).classList.add("active");
+}
+
+function openModal(id) {
+    document.getElementById(id).classList.add("show");
+}
+
+function closeModals() {
+    document.querySelectorAll(".modal").forEach(m => {
+        m.classList.remove("show");
+    });
+}
+
+function startGame() {
+    currentChapter = 0;
+    completed = [];
+    results = [];
+    renderChapters();
+    showScreen("chapters");
+}
+
+
+// LISTA DE CAPITULOS
+
+function renderChapters() {
+    const list = document.getElementById("chapterList");
+    list.innerHTML = "";
+
+    chapters.forEach((chapter, index) => {
+
+        const done = completed.includes(index);
+        const unlocked = index === 0 || completed.includes(index-1);
+
+        const item = document.createElement("div");
+        item.className = "chapter" + (!unlocked ? " locked" : "");
+
+        item.innerHTML = `
+            <div>
+                <strong>${index+1}. ${chapter.title}</strong>
+                <br>
+                <small>${done ? "✓ Completado" : unlocked ? "Disponible" : "Bloqueado"}</small>
+            </div>
+
+            <button class="btn ${done ? "btn-secondary" : ""}"
+                ${!unlocked ? "disabled" : ""}
+                onclick="openChapter(${index})">
+                ${done ? "Revisar" : "Entrar"}
+            </button>
+        `;
+
+        list.appendChild(item);
+    });
+
+    const percent = completed.length / chapters.length * 100;
+
+    document.getElementById("progress").style.width = percent + "%";
+    document.getElementById("progressText").textContent =
+        completed.length + " de " + chapters.length + " capítulos completados";
+}
+
+
+// ABRIR CAPITULO
+
+function openChapter(index) {
+
+    if(index > 0 && !completed.includes(index-1)) {
+        return;
+    }
+
+    currentChapter = index;
+    lastEvaluation = false;
+
+    const chapter = chapters[index];
+
+    document.getElementById("chapterNumber").textContent =
+        "CAPÍTULO " + (index+1);
+
+    document.getElementById("chapterTitle").textContent =
+        chapter.title;
+
+    document.getElementById("chapterDescription").textContent =
+        chapter.description + " Objetivo: " + chapter.objective;
+
+    document.getElementById("nextButton").style.display = "none";
+
+    const fields = document.getElementById("fields");
+    fields.innerHTML = "";
+
+    chapter.fields.forEach(field => {
+
+        const previous = results[index]?.values[field.id];
+        const value = previous ?? 75;
+
+        values[field.id] = value;
+
+        fields.innerHTML += `
+            <div class="field">
+                <div class="field-top">
+                    <label>${field.name}</label>
+                    <output id="output-${field.id}">${value}</output>
+                </div>
+
+                <input
+                    type="range"
+                    min="0"
+                    max="100"
+                    value="${value}"
+                    id="${field.id}"
+                    oninput="changeValue('${field.id}',this.value)"
+                >
+
+                <small>${field.tip}</small>
+            </div>
+        `;
+    });
+
+    if(chapter.choice) {
+        const selected = results[index]?.choice || chapter.choice.options[0];
+
+        fields.innerHTML += `
+            <div class="field">
+                <label>${chapter.choice.name}</label>
+                <select id="${chapter.choice.id}">
+                    ${chapter.choice.options.map(option =>
+                        `<option ${option === selected ? "selected" : ""}>${option}</option>`
+                    ).join("")}
+                </select>
+            </div>
+        `;
+    }
+
+    showAlert("", "");
+    showScreen("simulation");
+}
+
+
+// CAMBIAR VALORES
+
+function changeValue(id, value) {
+    values[id] = Number(value);
+    document.getElementById("output-" + id).textContent = value;
+    lastEvaluation = false;
+    document.getElementById("nextButton").style.display = "none";
+}
+
+
+// EVALUAR
+
+function evaluateChapter() {
+
+    const chapter = chapters[currentChapter];
+
+    let errors = [];
+    let warnings = [];
+    let total = 0;
+
+    const savedValues = {};
+
+    chapter.fields.forEach(field => {
+
+        const value = Number(document.getElementById(field.id).value);
+
+        savedValues[field.id] = value;
+        total += value;
+
+        if(value < field.min) {
+            errors.push(field.name + ": no cumple el criterio mínimo de " + field.min + ".");
+        } else if(value < field.min + 10) {
+            warnings.push(field.name + ": cumple el mínimo, pero tiene poco margen de desempeño.");
+        }
+    });
+
+    const average = total / chapter.fields.length;
+
+    if(errors.length > 0) {
+
+        lastEvaluation = false;
+
+        showAlert(
+            "error",
+            "❌ DISEÑO NO APROBADO<br><br>" +
+            errors.join("<br>") +
+            "<br><br>Revisa los parámetros y vuelve a evaluar."
+        );
+
+        return;
+    }
+
+    if(average < 65) {
+
+        lastEvaluation = false;
+
+        showAlert(
+            "error",
+            "❌ EL DESEMPEÑO GLOBAL ES INSUFICIENTE.<br>" +
+            "Aunque los criterios individuales se cumplen, necesitas mejorar la evaluación general."
+        );
+
+        return;
+    }
+
+    lastEvaluation = true;
+
+    const choice = chapter.choice
+        ? document.getElementById(chapter.choice.id).value
+        : "No aplica";
+
+    const score = Math.round(average);
+
+    results[currentChapter] = {
+        values: savedValues,
+        choice: choice,
+        score: score,
+        warnings: warnings
+    };
+
+    if(warnings.length > 0) {
+        showAlert(
+            "warning",
+            "⚠️ DISEÑO APROBADO CON OBSERVACIONES<br><br>" +
+            warnings.join("<br>") +
+            "<br><br>Puedes continuar. Recuerda estas observaciones para tu informe."
+        );
+    } else {
+        showAlert(
+            "success",
+            "✓ DISEÑO APROBADO<br><br>" +
+            "Todos los criterios indispensables se cumplen.<br>" +
+            "Desempeño global del capítulo: " + score + "%.<br><br>" +
+            "Puedes avanzar a la siguiente etapa."
+        );
+    }
+
+    document.getElementById("nextButton").style.display = "inline-block";
+}
+
+
+// ALERTAS
+
+function showAlert(type, message) {
+
+    const box = document.getElementById("alertBox");
+
+    box.className = "alert";
+
+    if(type) {
+        box.classList.add(type);
+    }
+
+    box.innerHTML = message;
+}
+
+
+// REINICIAR CAPITULO
+
+function resetChapter() {
+    if(!confirm("¿Deseas reiniciar los parámetros de este capítulo?")) {
+        return;
+    }
+
+    delete results[currentChapter];
+    openChapter(currentChapter);
+}
+
+
+// CONTINUAR
+
+function completeChapter() {
+
+    if(!lastEvaluation) {
+        return;
+    }
+
+    if(!completed.includes(currentChapter)) {
+        completed.push(currentChapter);
+    }
+
+    if(completed.length === chapters.length) {
+
+        const score = Math.round(
+            results.reduce((sum, result) => sum + result.score, 0) /
+            chapters.length
+        );
+
+        document.getElementById("finalScore").textContent = score + "%";
+
+        showScreen("final");
+
+    } else {
+        renderChapters();
+        showScreen("chapters");
+    }
+}
+
+
+// INFORME FINAL
+
+function downloadReport() {
+
+    const date = new Date().toLocaleString("es-DO");
+
+    let report = `
+========================================
+       INDUSTRIAL SIMULATOR
+       INFORME FINAL DEL PROYECTO
+========================================
+
+Proyecto: Simulación académica de extracción de oro
+Fecha: ${date}
+
+CAPÍTULOS COMPLETADOS: ${completed.length}/5
+
+`;
+
+    chapters.forEach((chapter, index) => {
+
+        const result = results[index];
+
+        report += `
+----------------------------------------
+CAPÍTULO ${index+1}: ${chapter.title}
+----------------------------------------
+
+Objetivo:
+${chapter.objective}
+
+`;
+
+        chapter.fields.forEach(field => {
+
+            report += `${field.name}: ${result.values[field.id]}/100\n`;
+            report += `Criterio mínimo académico: ${field.min}/100\n`;
+
+        });
+
+        report += `
+Estrategia seleccionada:
+${result.choice}
+
+Desempeño global:
+${result.score}%
+
+Observaciones:
+${result.warnings.length ? result.warnings.join(" | ") : "Sin observaciones registradas"}
+
+`;
+    });
+
+    const average = Math.round(
+        results.reduce((sum, result) => sum + result.score, 0) /
+        chapters.length
+    );
+
+    report += `
+========================================
+RESULTADO FINAL: ${average}%
+ESTADO: SIMULACIÓN COMPLETADA
+RECONOCIMIENTO: INGENIERO DE PROCESOS
+========================================
+
+NOTA:
+Este documento registra resultados de un modelo
+académico simplificado. Los indicadores y umbrales
+son ficticios y no constituyen parámetros de diseño
+ni recomendaciones para una planta industrial real.
+`;
+
+    const blob = new Blob([report], {
+        type: "text/plain;charset=utf-8"
+    });
+
+    const url = URL.createObjectURL(blob);
+
+    const link = document.createElement("a");
+
+    link.href = url;
+    link.download = "Informe_Industrial_Simulator.txt";
+
+    link.click();
+
+    URL.revokeObjectURL(url);
+}
+
+</script>
+
+</body>
+</html>
